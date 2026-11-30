@@ -9,6 +9,10 @@
 \ifdefined\XeTeXdefaultencoding\XeTeXdefaultencoding "UTF-8"\relax\fi
 \usepackage{algpseudocode}
 \usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
 \def\UrlBigBreaks{\do\/}
 \def\UrlBreaks{\do\/\do-\do.}
@@ -151,16 +155,7 @@ rule constants: single-agent methods concatenate the architect's and visual
 agent's rule blocks verbatim, differing only in output-format placeholders,
 initialization staging, and field-lock enforcement.
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=5.45in]{figures/fig2_performance.pdf}
-  \caption{Constraint satisfaction and mean amortized tokens by difficulty
-  across all \vMethodCount{} methods (\vBriefCount{} briefs $\times$
-  \vSeedCount{} seeds; \emph{CoLayout} highlighted in terracotta). In (a), solid
-  bars show Pre-CSR and dashed caps mark runs resolved by the Priority Arbiter;
-  (b) shows mean amortized tokens per task.}
-  \label{fig:performance}
-\end{figure*}
+\input{figures/fig2_performance_pgfplots.tex}
 
 \begin{figure*}[t]
   \centering

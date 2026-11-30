@@ -27,7 +27,7 @@ This single command:
    - `paper/tables/table_contrasts.tex` (Table II: 4 controlled architectural contrasts with 95% CIs)
    - `paper/tables/table_diagnostics.tex` (Table III: displacement, arbiter triggers, cross-attribute regressions)
    - `paper/generated_numbers.tex` (all inline LaTeX number macros—zero hand-copied numbers)
-   - `paper/figures/fig2_performance.{pdf,png}` (8-method CSR and amortized tokens by difficulty)
+   - `paper/figures/fig2_performance.{pdf,png}` (Matplotlib export; `paper/main.tex` embeds the pure-LaTeX `pgfplots` source `paper/figures/fig2_performance_pgfplots.tex` built from the same numbers)
    - `paper/figures/fig3_case_study.{pdf,png}` (illustrative hard brief `dashboard_card_hard_04`, seed 1)
 
 To verify reproduction into an isolated directory without overwriting `paper/`:
