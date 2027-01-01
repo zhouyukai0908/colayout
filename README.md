@@ -1,36 +1,30 @@
 # CoLayout: Coordinating Layout Design Agents Through a Shared Design State
 
-Official artifact for the IEEE CSCWD 2027 manuscript:
+Research artifacts for a manuscript submitted to CSCWD 2027.
 
-> **CoLayout: Coordinating Layout Design Agents Through a Shared Design State**  
-> Yukai Zhou  
-> Department of Industrial Design, Faculty of Design, University of Macau, Macao SAR, China
+Yukai Zhou<br>
+Department of Industrial Design, Faculty of Design, University of Macau, Macao SAR, China
 
-This repository contains the 36-brief layout benchmark, source code for CoLayout and all seven controlled baselines/ablations (`8` methods total with verbatim-aligned rule prompts), the deterministic constraint detector, priority arbiter, automated unit test suite (`93` tests), complete multi-seed experiment logs (`runs_v2/`: `864` completed runs across `3` seeds on pinned `gpt-4o-mini-2024-07-18`), and scripts to reproduce every table, inline LaTeX number macro, and figure in the manuscript offline without an API key.
+The repository includes the [36 design briefs](data/briefs.json), [implementation](src/), [analysis plan](runs_v2/ANALYSIS_PLAN.md), and [experiment logs](runs_v2/). The [results summary](runs_v2/results_summary.md) covers eight methods, three seeds, and 864 completed runs on `gpt-4o-mini-2024-07-18`.
 
----
+## Offline reproduction
 
-## One-Command Offline Reproduction (No API Key Required)
+The manuscript is maintained separately. You can verify the results from the saved logs without the manuscript, a model API key, or new model calls.
 
-Requires Python 3.10+ (Windows `arial.ttf` is used for strict raster text-fit checks; pass `--font-path` to `scripts/analyze_runs_v2.py` on Linux/macOS if Arial is installed elsewhere).
+Use Python 3.10 or later and Arial (`arial.ttf`) for the raster text-fit checks. If Arial is installed outside the font search path, run `scripts/analyze_runs_v2.py` with `--font-path` pointing to the font, then run `scripts/reproduce_paper.py --skip-analysis`.
 
 ```bash
 python -m pip install -e ".[test,paper]"
 python scripts/reproduce_paper.py
 ```
 
-This single command:
-1. Runs all `93` unit tests (`pytest -q`), including prompt-alignment, strict zero-silent-drop patch parsing, and schema checks;
-2. Recomputes all primary and diagnostic metrics, strict blackboard trace replays (`432/432`), and brief-clustered percentile bootstrap 95% CIs (`B = 20,000`, `seed = 42`) from `runs_v2/seed_{1,2,3}/` into `runs_v2/results_summary.{json,md}`;
-3. Regenerates every paper artifact directly from logs into `paper/`:
-   - `paper/tables/table_main.tex` (Table I: 8-method comparison including `Pre&Fit`)
-   - `paper/tables/table_contrasts.tex` (Table II: 4 controlled architectural contrasts with 95% CIs)
-   - `paper/tables/table_diagnostics.tex` (Table III: displacement, arbiter triggers, cross-attribute regressions)
-   - `paper/generated_numbers.tex` (all inline LaTeX number macros—zero hand-copied numbers)
-   - `paper/figures/fig2_performance.{pdf,png}` (Matplotlib export; `paper/main.tex` embeds the pure-LaTeX `pgfplots` source `paper/figures/fig2_performance_pgfplots.tex` built from the same numbers)
-   - `paper/figures/fig3_case_study.{pdf,png}` (illustrative hard brief `dashboard_card_hard_04`, seed 1)
+The reproduction script runs the unit tests and replays 432 blackboard traces. It recomputes the summary metrics and brief-clustered bootstrap intervals (20,000 resamples, seed 42) from the saved logs. It then exports the following files to `paper/`:
 
-To verify reproduction into an isolated directory without overwriting `paper/`:
+- Tables I–III in [tables/](paper/tables/)
+- [Numerical values for the manuscript](paper/generated_numbers.tex)
+- Figures 2 and 3 in [figures/](paper/figures/) as PDF and PNG
+
+To direct the exports to a separate directory, use the command below. The analysis still updates the summary files in `runs_v2/`.
 
 ```bash
 python scripts/reproduce_paper.py --paper-dir exported_paper
@@ -52,7 +46,7 @@ python scripts/reproduce_paper.py --paper-dir exported_paper
   - `analyze_runs_v2.py`: Full statistical and diagnostic analysis over `runs_v2/`.
   - `export_paper_v2.py`: Generates all LaTeX tables, number macros, Fig. 2, and Fig. 3.
   - `run_batch_v2.py`: Multi-seed batch runner used to produce `runs_v2/`.
-- `paper/`: Compiled 6-page IEEE manuscript (`CoLayout_CSCWD2027.pdf`) and full LaTeX sources (`main.tex`, `related.tex`, `method.tex`, `refs.bib`, `generated_numbers.tex`, `tables/`, `figures/`). Toggle `\anonymousfalse` / `\anonymoustrue` in `paper/main.tex` to build single-blind named or double-blind anonymous PDFs.
+- `paper/`: Tables, numerical values, and figures. The architecture diagram and the PGFPlots source for Figure 2 are also included.
 - `tests/`: Automated unit test suite (`93` tests).
 - `results/`: Preserved read-only historical archive from earlier single-seed runs (not mixed with `runs_v2/`).
 
